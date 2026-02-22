@@ -11,8 +11,7 @@ class StoreGameRequest extends FormRequest
      */
     public function authorize(): bool
     {
-        /* return auth()->check();*/
-        return false; //hasta que esten los usuarios implementados
+        return auth()->check();
     }
 
     /**
@@ -24,9 +23,8 @@ class StoreGameRequest extends FormRequest
     {
         return [
             'titulo' => 'required|string|max:225',
-            'slug'=>'required|unique:dames|max225',
             'desarrollador' => 'required|string|max:225',
-            'lanzamiento' => 'required|integer|min:1970|max:'.date('Y'),
+            'lanzamiento' => 'required|date',
             'plataforma' => 'required',
             'genero' => 'required',
             'descripcion' => 'required',

@@ -11,7 +11,8 @@ class UpdateGameRequest extends FormRequest
      */
     public function authorize(): bool
     {
-        return false;
+        // return auth()->check();
+        return true;
     }
 
     /**
@@ -23,9 +24,8 @@ class UpdateGameRequest extends FormRequest
     {
         return [
             'titulo' => 'required|string|max:225',
-            'slug'=>'required|unique:dames|max225',
             'desarrollador' => 'required|string|max:225',
-            'lanzamiento' => 'required|integer|min:1970|max:'.date('Y'),
+            'lanzamiento' => 'required|date',
             'plataforma' => 'required',
             'genero' => 'required',
             'descripcion' => 'required',

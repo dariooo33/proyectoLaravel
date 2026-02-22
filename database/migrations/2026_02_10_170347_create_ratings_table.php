@@ -15,11 +15,17 @@ return new class extends Migration
             $table->id();
             $table->timestamps();
             
-            $table->integer('puntuaciones')->check('puntuaciones >= 1 AND puntuaciones <= 5');
+            $table->integer('puntuaciones');
 
             $table->foreignId('game_id')
-                ->constrained()
-                ->onDelete('cascade');
+                    ->constrained()
+                    ->onDelete('cascade');
+
+            $table -> foreignId('user_id')
+                    ->constrained()
+                    ->onDelete('cascade');
+
+            $table->unique(['user_id', 'game_id']);
         });
     }
 

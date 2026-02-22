@@ -7,6 +7,7 @@ use App\Http\Requests\UpdateGameRequest;
 use App\Models\Game;
 use Illuminate\Http\Request;
 
+
 class GameController extends Controller
 {
     /**
@@ -31,9 +32,16 @@ class GameController extends Controller
      * Store a newly created resource in storage.
      */
     public function store(StoreGameRequest $request)
-    {
-        Game::create($request ->validate());
-        return redirect()->route('deportes.index')
+    {   
+        $juego = $request ->validated();
+        $juego['user_id'] = auth()->id();
+
+        if($request->hasFile('portada')){
+            $juego['portada'] = $request->file('portada')->store('portadas', 'public');
+        }
+
+        Game::create($juego);
+        return redirect()->route('home')
         ->with('success', 'Juego creado exitosamente');
     }
 
@@ -64,9 +72,19 @@ class GameController extends Controller
      */
     public function update(UpdateGameRequest $request, Game $game)
     {
-        Game::create($request->validate());
-        return redirect()->route('deportes.index')
-        ->with('success', 'Juego creado exitosamente');
+        $juego = $request->validated();
+
+        if($request->hasFile('portada')) {
+            if($game->portada){
+                \Storage::disk('public')->delete($game->portada);
+            }
+            $juego['portada'] = $request->file('portada')->store('portadas', 'public');
+        }
+
+        $game->update($juego);
+        return redirect()->route('games.show', $game)
+        ->with('success', 'Juego actualizado exitosamente');
+
     }
 
     /**
@@ -78,4 +96,5 @@ class GameController extends Controller
         return redirect()->route('games.index')
         ->with('success', 'Juego eliminado exitosamente');
     }
+
 }

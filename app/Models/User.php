@@ -7,6 +7,10 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 
+use App\Models\Game;
+use App\Models\Rating;
+use App\Models\Review;
+
 class User extends Authenticatable
 {
     /** @use HasFactory<\Database\Factories\UserFactory> */
@@ -21,6 +25,7 @@ class User extends Authenticatable
         'name',
         'email',
         'password',
+        'role',
     ];
 
     /**
@@ -45,4 +50,25 @@ class User extends Authenticatable
             'password' => 'hashed',
         ];
     }
+
+    public function games(){
+        return $this->hasMany(Game::class);
+    }
+
+    public function rating(){
+        return $this->hasMany(Rating::class);
+    }
+
+    public function reviews(){
+        return $this->hasMany(Review::class);
+    }
+
+    public function isAdmin():bool{
+        return $this -> role === 'admin';
+    }
+
+    public function isUser():bool{
+    return $this -> role === 'user';
+    }
 }
+

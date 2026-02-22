@@ -16,7 +16,7 @@ return new class extends Migration
             $table->timestamps();
 
             $table->string('titulo');
-            $table->string('slug')->unique();
+            $table -> decimal('avg_rating',3,2)->default(0);
             $table->string('desarrollador');
             $table->date('lanzamiento');
             $table->string('plataforma');
@@ -28,6 +28,8 @@ return new class extends Migration
             $table->foreignId('user_id')
                 ->constrained()
                 ->onDelete('cascade');
+            
+
         });
     }
 

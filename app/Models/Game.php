@@ -1,6 +1,8 @@
 <?php
 
 namespace App\Models;
+use App\Models\Rating;
+use App\Models\Review;
 
 use Illuminate\Database\Eloquent\Model;
 
@@ -8,14 +10,12 @@ class Game extends Model
 {
     protected $fillable = [
         'titulo',
-        'slug',
         'desarrollador',
         'lanzamiento',
         'plataforma',
         'genero',
         'descripcion',
         'portada',
-        'autor',
         'user_id'
     ];
 
@@ -24,14 +24,15 @@ class Game extends Model
     }
 
     public function ratings(){
-        return $this ->hasMany(ratings::class);
+        return $this ->hasMany(Rating::class);
     }
 
     public function reviews(){
-        return $this ->hasMany(reviews::class);
+        return $this ->hasMany(Review::class);
     }
     
-    public function updateAverageRatings(){
-    /*    $this -> puntuaciones = $this ratings() -> avg('putuaciones'); */
+    public function updateAverageRating() {
+        $this->avg_rating = round($this->ratings()->avg('puntuaciones') ?? 0, 2);
+        $this->save();
     }
 }
