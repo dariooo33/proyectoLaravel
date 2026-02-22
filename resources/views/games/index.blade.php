@@ -8,7 +8,7 @@
 
     {{-- Cabecera --}}
     <div class="d-flex justify-content-between align-items-center mb-4">
-        <h1 class="h2 mb-0">🎮 Catálogo de Videojuegos</h1>
+        <h1 class="h2 mb-0"> Catálogo de Videojuegos</h1>
 
         @auth
             <a href="{{ route('games.create') }}" class="btn btn-primary">
@@ -57,13 +57,13 @@
 
                             {{-- Info básica --}}
                             <p class="card-text text-muted small mb-1">
-                                🏢 {{ $game->desarrollador }}
+                                {{ $game->desarrollador }}
                             </p>
                             <p class="card-text text-muted small mb-1">
-                                🎮 {{ $game->plataforma }} &nbsp;|&nbsp; 🗂️ {{ $game->genero }}
+                                {{ $game->plataforma }} &nbsp;|&nbsp; Genero: {{ $game->genero }}
                             </p>
                             <p class="card-text text-muted small mb-2">
-                                📅 {{ \Carbon\Carbon::parse($game->lanzamiento)->format('Y') }}
+                                {{ \Carbon\Carbon::parse($game->lanzamiento)->format('Y') }}
                             </p>
 
                             {{-- Valoración media --}}

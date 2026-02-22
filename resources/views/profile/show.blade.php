@@ -18,7 +18,7 @@
                 </span>
                 <div class="mt-3">
                     <a href="{{ route('profile.edit') }}" class="btn btn-outline-primary btn-sm">
-                        ✏️ Editar perfil
+                        Editar perfil
                     </a>
                 </div>
             </div>
@@ -26,7 +26,7 @@
 
         {{-- Juegos del usuario --}}
         <div class="col-md-8">
-            <h4 class="mb-3">🎮 Mis juegos añadidos</h4>
+            <h4 class="mb-3"> Mis juegos añadidos</h4>
 
             @if(auth()->user()->games->isEmpty())
                 <p class="text-muted">Todavía no has añadido ningún juego.</p>
@@ -47,12 +47,12 @@
                             </div>
                             <div class="d-flex gap-2">
                                 <a href="{{ route('games.edit', $game) }}" class="btn btn-sm btn-warning">
-                                    ✏️
+                                    Editar
                                 </a>
                                 <form action="{{ route('games.destroy', $game) }}" method="POST" onsubmit="return confirm('¿Eliminar este juego?')">
                                     @csrf
                                     @method('DELETE')
-                                    <button class="btn btn-sm btn-danger">🗑️</button>
+                                    <button class="btn btn-sm btn-danger">Eliminar</button>
                                 </form>
                             </div>
                         </div>

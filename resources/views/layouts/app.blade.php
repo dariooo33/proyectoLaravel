@@ -22,7 +22,7 @@
 
             {{-- Logo --}}
             <a class="navbar-brand fw-bold" href="{{ route('home') }}">
-                🎮 GameTracker
+                GameTracker
             </a>
 
             {{-- Botón responsive --}}
@@ -63,7 +63,7 @@
                         {{-- Dropdown usuario --}}
                         <li class="nav-item dropdown">
                             <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">
-                                👤 {{ auth()->user()->name }}
+                                {{ auth()->user()->name }}
                                 @if(auth()->user()->role === 'admin')
                                     <span class="badge bg-danger ms-1">Admin</span>
                                 @endif

@@ -25,10 +25,9 @@
                 @if(auth()->check() && (auth()->id() === $game->user_id || auth()->user()->role === 'admin'))
                     <div class="d-flex gap-2">
                         <a href="{{ route('games.edit', $game) }}" class="btn btn-sm btn-warning">
-                            ✏️ Editar
+                            Editar
                         </a>
-                        <form action="{{ route('games.destroy', $game) }}" method="POST"
-                              onsubmit="return confirm('¿Eliminar este juego?')">
+                        <form action="{{ route('games.destroy', $game) }}" method="POST"onsubmit="return confirm('¿Eliminar este juego?')">
                             @csrf
                             @method('DELETE')
                             <button type="submit" class="btn btn-sm btn-danger">🗑️ Eliminar</button>
@@ -87,7 +86,7 @@
 
     {{-- SISTEMA DE VALORACIONES --}}
     <div class="mb-4">
-        <h4>⭐ Valoraciones</h4>
+        <h4>Valoraciones</h4>
 
         <div class="mb-3">
             <span class="text-warning fs-3">
@@ -134,8 +133,7 @@
 
     {{-- SISTEMA DE COMENTARIOS --}}
     <div>
-        <h4>💬 Comentarios ({{ $game->reviews->count() }})</h4>
-
+        <h4>Comentarios ({{ $game->reviews->count() }})</h4>
         @auth
             <div class="card mb-4">
                 <div class="card-body">
@@ -193,7 +191,7 @@
                                 <form action="{{ route('reviews.destroy', $review) }}" method="POST" onsubmit="return confirm('¿Eliminar comentario?')">
                                     @csrf
                                     @method('DELETE')
-                                    <button type="submit" class="btn btn-sm btn-outline-danger">🗑️</button>
+                                    <button type="submit" class="btn btn-sm btn-outline-danger">Borrar</button>
                                 </form>
                             @endif
                         </div>
