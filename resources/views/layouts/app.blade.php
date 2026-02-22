@@ -77,7 +77,7 @@
                                 @if(auth()->user()->role === 'admin')
                                     <li><hr class="dropdown-divider"></li>
                                     <li>
-                                        <a class="dropdown-item text-danger" href="#">
+                                        <a class="dropdown-item text-danger" href="{{ route('admin.index') }}">
                                             Panel Admin
                                         </a>
                                     </li>

@@ -4,6 +4,7 @@ use App\Http\Controllers\GameController;
 use App\Http\Controllers\RatingController;
 use App\Http\Controllers\ReviewController;
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\AdminController;
 use Illuminate\Support\Facades\Route;
 
 
@@ -35,8 +36,11 @@ Route::middleware('auth')->group(function(){
     });
 
 //Rutas de admin
-Route::middleware(['auth', 'isAdmin'])->prefix('admin')->name('admin')->group(function(){
-
+Route::middleware(['auth', 'isAdmin'])->prefix('admin')->name('admin.')->group(function(){
+    Route::get('/', [AdminController::class, 'index'])->name('index');
+    Route::get('/usuarios', [AdminController::class, 'usuarios'])->name('usuarios');
+    Route::delete('/usuarios/{user}', [AdminController::class, 'eliminarUsuario'])->name('usuarios.eliminar');
+    Route::get('/juegos', [AdminController::class, 'juegos'])->name('juegos');
 });
 
 require __DIR__.'/auth.php';
